@@ -1,0 +1,328 @@
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background: var(--mantine-color-dark-7);
+  color: var(--mantine-color-dark-0);
+}
+
+/* 键盘焦点：统一、清晰、不依赖颜色本身 */
+:focus-visible {
+  outline: 2px solid var(--mantine-color-brand-4);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: fixed;
+  left: 12px;
+  top: -48px;
+  z-index: 2000;
+  padding: 8px 14px;
+  border-radius: var(--mantine-radius-md);
+  background: var(--mantine-color-brand-5);
+  color: #04120f;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: top 120ms ease;
+}
+
+.skip-link:focus {
+  top: 8px;
+}
+
+/* 自绘标题栏 */
+.titlebar {
+  user-select: none;
+}
+
+.winbtn {
+  width: 46px;
+  height: 100%;
+  border-radius: 0;
+  color: var(--mantine-color-dark-1);
+}
+
+.winbtn:hover {
+  background: var(--mantine-color-dark-7);
+  color: var(--mantine-color-dark-0);
+}
+
+.win-close:hover {
+  background: #c42b1c;
+  color: #ffffff;
+}
+
+/* 侧栏 */
+.app-sidebar {
+  background: var(--mantine-color-dark-8);
+  border-right: 1px solid var(--mantine-color-dark-6);
+}
+
+.nav-group-label {
+  padding: 0 12px 6px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--mantine-color-dark-2);
+}
+
+.nav-item {
+  position: relative;
+  border-radius: var(--mantine-radius-md);
+}
+
+.nav-item[data-active] {
+  background: color-mix(in srgb, var(--mantine-color-brand-5) 13%, transparent);
+}
+
+.nav-item[data-active]::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  bottom: 9px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--mantine-color-brand-4);
+}
+
+.nav-item[data-active] .mantine-NavLink-label {
+  color: var(--mantine-color-brand-3);
+}
+
+.nav-item[data-active] .mantine-NavLink-section {
+  color: var(--mantine-color-brand-4);
+}
+
+.nav-item:not([data-active]):hover {
+  background: var(--mantine-color-dark-7);
+}
+
+/* 全局状态胶囊 */
+.status-pill {
+  --pill-color: var(--mantine-color-dark-1);
+  --pill-bg: var(--mantine-color-dark-7);
+  --pill-border: var(--mantine-color-dark-5);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 28px;
+  padding: 0 12px;
+  border: 1px solid var(--pill-border);
+  border-radius: 999px;
+  background: var(--pill-bg);
+  color: var(--pill-color);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.status-pill__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 16%, transparent);
+}
+
+.status-pill[data-tone="ok"] {
+  --pill-color: #4ade80;
+  --pill-bg: rgba(74, 222, 128, 0.09);
+  --pill-border: rgba(74, 222, 128, 0.28);
+}
+
+.status-pill[data-tone="warn"] {
+  --pill-color: #fbbf24;
+  --pill-bg: rgba(251, 191, 36, 0.09);
+  --pill-border: rgba(251, 191, 36, 0.28);
+}
+
+.status-pill[data-tone="error"] {
+  --pill-color: #f87171;
+  --pill-bg: rgba(248, 113, 113, 0.09);
+  --pill-border: rgba(248, 113, 113, 0.28);
+}
+
+.status-pill[data-tone="pending"] {
+  --pill-color: var(--mantine-color-dark-2);
+}
+
+.status-pill[data-tone="pending"] .status-pill__dot {
+  animation: status-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes status-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* 行内提示 */
+.inline-notice {
+  --notice-color: var(--mantine-color-brand-4);
+  padding: 10px 12px;
+  border: 1px solid var(--mantine-color-dark-5);
+  border-radius: var(--mantine-radius-md);
+  background: var(--mantine-color-dark-7);
+  color: var(--mantine-color-dark-0);
+}
+
+.inline-notice > svg {
+  flex: 0 0 auto;
+  margin-top: 1px;
+  color: var(--notice-color);
+}
+
+.inline-notice[data-tone="success"] {
+  --notice-color: #4ade80;
+}
+
+.inline-notice[data-tone="warning"] {
+  --notice-color: #fbbf24;
+}
+
+.inline-notice[data-tone="error"] {
+  --notice-color: #f87171;
+  border-color: rgba(248, 113, 113, 0.28);
+}
+
+/* 指标与信息块 */
+.stat-tile {
+  padding: 16px;
+  border: 1px solid var(--mantine-color-dark-5);
+  border-radius: var(--mantine-radius-md);
+  background: var(--mantine-color-dark-7);
+}
+
+.raw-frame {
+  padding: 10px 12px;
+  border: 1px solid var(--mantine-color-dark-5);
+  border-radius: var(--mantine-radius-md);
+  background: var(--mantine-color-dark-8);
+  color: var(--mantine-color-dark-2);
+  font-family: var(--mantine-font-family-monospace);
+  font-size: 11px;
+  line-height: 1.6;
+  word-break: break-all;
+}
+
+/* 均衡器曲线 */
+.eq-chart {
+  width: 100%;
+  height: auto;
+  display: block;
+  touch-action: none;
+}
+
+.eq-bg {
+  fill: var(--mantine-color-dark-8);
+}
+
+.eq-grid {
+  stroke: var(--mantine-color-dark-5);
+  stroke-width: 1;
+}
+
+.eq-grid-minor {
+  stroke: var(--mantine-color-dark-6);
+  stroke-width: 1;
+}
+
+.eq-zero {
+  stroke: var(--mantine-color-dark-4);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+
+.eq-area {
+  fill: url(#eq-area-fill);
+}
+
+.eq-curve {
+  fill: none;
+  stroke: var(--mantine-color-brand-4);
+  stroke-width: 2;
+}
+
+.eq-curve-glow {
+  fill: none;
+  stroke: color-mix(in srgb, var(--mantine-color-brand-4) 24%, transparent);
+  stroke-width: 7;
+}
+
+.eq-dot {
+  fill: var(--mantine-color-brand-4);
+  stroke: var(--mantine-color-dark-8);
+  stroke-width: 2;
+  cursor: ns-resize;
+}
+
+.eq-dot.selected {
+  stroke: var(--mantine-color-dark-0);
+  stroke-width: 2;
+}
+
+.eq-dot-halo {
+  fill: color-mix(in srgb, var(--mantine-color-brand-4) 18%, transparent);
+  pointer-events: none;
+}
+
+.eq-label {
+  fill: var(--mantine-color-dark-2);
+  font-size: 11px;
+}
+
+/* 滚动条 */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--mantine-color-dark-4);
+  border: 2px solid transparent;
+  border-radius: 6px;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--mantine-color-dark-3);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+/* 主操作禁用时保留可读标签，明确是“暂不可用”而不是消失 */
+.apply-btn:disabled {
+  opacity: 1;
+  background: transparent;
+  border: 1px solid var(--mantine-color-dark-5);
+  color: var(--mantine-color-dark-2);
+}
+
+/* 输入控件使用更深的表面，与卡片背景形成可识别边界 */
+.mantine-Input-input:not(:disabled) {
+  background-color: var(--mantine-color-dark-7);
+}

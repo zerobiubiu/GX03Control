@@ -1,0 +1,12 @@
+node_modules/
+dist/
+src-tauri/target/
+src-tauri/gen/
+icon-source.png
+*.log
+.tmp*
+.markindex/
+tools/audioctl/bin/
+tools/audioctl/obj/
+tools/gx03ctl/gx03ctl.exe
+tools/gx03ctl/*.pdb

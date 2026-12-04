@@ -1,0 +1,40 @@
+[package]
+name = "gx03-control"
+version = "2.3.0"
+description = "GX03 控制中心"
+edition = "2021"
+
+[lib]
+name = "gx03_control_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-winrt-notification = "0.8"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+windows-core = "=0.61.2"
+windows = { version = "0.61", features = [
+  "Win32_Foundation",
+  "Win32_Media_Audio",
+  "Win32_Media_Audio_Endpoints",
+  "Win32_System_Com",
+  "Win32_System_Com_StructuredStorage",
+  "Win32_System_Variant",
+  "Win32_System_Threading",
+  "Win32_Security",
+  "Win32_UI_Input_KeyboardAndMouse",
+  "Win32_UI_WindowsAndMessaging",
+  "Win32_UI_Shell"
+] }
+winreg = "0.55"
+md-5 = "0.10"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true
