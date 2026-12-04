@@ -2,6 +2,7 @@
 name = "gx03-control"
 version = "2.3.0"
 description = "GX03 控制中心"
+license = "MIT"
 edition = "2021"
 
 [lib]

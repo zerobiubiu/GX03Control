@@ -102,4 +102,4 @@ bun test
 
 [MIT](LICENSE) © 2026 zerobiubiu
 
-本项目为独立实现，与 HECATE 官方软件无隶属关系；HECATE、GX03 等名称归其权利人所有。
+第三方数据、商标与依赖边界见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。本项目为独立实现，与 HECATE 官方软件无隶属关系；HECATE、GX03 等名称归其权利人所有。
