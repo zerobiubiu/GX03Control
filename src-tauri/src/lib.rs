@@ -2,6 +2,7 @@
 mod audio;
 mod commands;
 mod hid;
+mod notify;
 
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
@@ -9,7 +10,6 @@ use std::time::Duration;
 use tauri::menu::{Menu, MenuItem, PredefinedMenuItem};
 use tauri::tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent};
 use tauri::{Emitter, Manager, Runtime, WindowEvent};
-use tauri_winrt_notification::{Scenario, Toast};
 use windows::core::w;
 use windows::Win32::Foundation::{GetLastError, ERROR_ALREADY_EXISTS, HANDLE, WAIT_OBJECT_0};
 use windows::Win32::System::Threading::{
@@ -29,89 +29,20 @@ static EXITING: AtomicBool = AtomicBool::new(false);
 const SINGLE_INSTANCE_MUTEX: windows::core::PCWSTR = w!("Local\\GX03Control.SingleInstance");
 const ACTIVATE_EVENT: windows::core::PCWSTR = w!("Local\\GX03Control.Activate");
 const HOTKEY_ID: i32 = 0x4758;
-const APP_ID: &str = "com.gx03.control";
-const HEADSET_CONNECT_TITLE: &str = "耳机已连接";
-const HEADSET_DISCONNECT_TITLE: &str = "耳机已断开";
-const RECEIVER_CONNECT_TITLE: &str = "接收器已连接";
-const RECEIVER_DISCONNECT_TITLE: &str = "接收器已断开";
 
 fn register_app_user_model_id() {
     let Ok(exe) = std::env::current_exe() else {
         return;
     };
-    let Ok((key, _)) = RegKey::predef(HKEY_CURRENT_USER)
-        .create_subkey(format!(r"SOFTWARE\Classes\AppUserModelId\{APP_ID}"))
-    else {
+    let Ok((key, _)) = RegKey::predef(HKEY_CURRENT_USER).create_subkey(format!(
+        r"SOFTWARE\Classes\AppUserModelId\{}",
+        notify::APP_ID
+    )) else {
         return;
     };
     let _ = key.set_value("DisplayName", &"GX03 控制中心");
     let _ = key.set_value("IconBackgroundColor", &"0");
     let _ = key.set_value("IconUri", &exe.to_string_lossy().to_string());
-}
-
-fn notify_headset_connected() {
-    let _ = Toast::new(APP_ID)
-        .title(HEADSET_CONNECT_TITLE)
-        .scenario(Scenario::Reminder)
-        .text1("点击将默认播放设备切换到 HECATE GX03 ULTRA。")
-        .add_button("切换到耳机", "switch")
-        .on_activated(|action| {
-            if matches!(action.as_deref(), None | Some("switch")) {
-                if let Err(error) = audio::switch_to_headset() {
-                    notify_audio_error(error);
-                }
-            }
-            Ok(())
-        })
-        .show();
-}
-
-fn notify_headset_disconnected() {
-    let _ = Toast::new(APP_ID)
-        .title(HEADSET_DISCONNECT_TITLE)
-        .scenario(Scenario::Reminder)
-        .text1("点击恢复之前的播放设备。")
-        .add_button("恢复原设备", "restore")
-        .on_activated(|action| {
-            if matches!(action.as_deref(), None | Some("restore")) {
-                if let Err(error) = audio::restore_previous_default() {
-                    notify_audio_error(error);
-                }
-            }
-            Ok(())
-        })
-        .show();
-}
-
-fn notify_receiver_disconnected() {
-    let _ = Toast::new(APP_ID)
-        .title(RECEIVER_DISCONNECT_TITLE)
-        .scenario(Scenario::Reminder)
-        .text1("USB 接收器已移除；点击恢复之前的播放设备。")
-        .add_button("恢复原设备", "restore")
-        .on_activated(|action| {
-            if matches!(action.as_deref(), None | Some("restore")) {
-                if let Err(error) = audio::restore_previous_default() {
-                    notify_audio_error(error);
-                }
-            }
-            Ok(())
-        })
-        .show();
-}
-
-fn notify_receiver_connected() {
-    let _ = Toast::new(APP_ID)
-        .title(RECEIVER_CONNECT_TITLE)
-        .text1("接收器已上线，等待耳机连接。")
-        .show();
-}
-
-fn notify_audio_error(error: String) {
-    let _ = Toast::new(APP_ID)
-        .title("GX03 切换失败")
-        .text1(&error)
-        .show();
 }
 
 /// 原生 RegisterHotKey：Ctrl+Alt+H，消息只投递到本线程队列。
@@ -124,7 +55,7 @@ fn start_global_hotkey() {
         while GetMessageW(&mut message, None, 0, 0).as_bool() {
             if message.message == WM_HOTKEY {
                 if let Err(error) = audio::switch_to_headset() {
-                    notify_audio_error(error);
+                    notify::notify_audio_error(error);
                 }
             }
         }
@@ -209,7 +140,7 @@ fn create_tray<R: Runtime>(app: &tauri::App<R>) -> tauri::Result<()> {
             "switch-audio" => {
                 std::thread::spawn(move || {
                     if let Err(error) = audio::switch_to_headset() {
-                        notify_audio_error(error);
+                        notify::notify_audio_error(error);
                     }
                 });
             }
@@ -318,18 +249,18 @@ pub fn run() {
                     if let (Some(hid_before), Some(link_before)) = (previous_hid, previous_connected) {
                         if hid_before != payload.hid_present {
                             if payload.hid_present {
-                                notify_receiver_connected();
+                                notify::notify_receiver_connected();
                             } else {
-                                notify_receiver_disconnected();
+                                notify::notify_receiver_disconnected();
                             }
                         }
                         // 耳机链路断开只在接收器仍在线时算耳机断开；
                         // 接收器拔出单独报“接收器已断开”，不冒充耳机断开。
                         if payload.hid_present {
                             if !link_before && payload.connected {
-                                notify_headset_connected();
+                                notify::notify_headset_connected();
                             } else if link_before && !payload.connected && hid_before {
-                                notify_headset_disconnected();
+                                notify::notify_headset_disconnected();
                             }
                         }
                     }
