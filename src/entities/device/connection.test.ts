@@ -7,7 +7,6 @@ const base: Status = {
   connected: true,
   batteryLeft: 80,
   batteryRight: 80,
-  batteryCase: 50,
   mac: "AA",
   rawInfo: "",
   error: null,

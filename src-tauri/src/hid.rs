@@ -290,7 +290,6 @@ pub struct DeviceSnapshot {
     pub connected: bool,
     pub battery_left: u8,
     pub battery_right: u8,
-    pub battery_case: u8,
     pub mac: String,
     pub raw_info: String,
     pub error: Option<String>,
@@ -345,7 +344,6 @@ impl HidService {
         let raw = hex(&info);
         let left = if info[6] <= 100 { info[6] } else { 0 };
         let right = if info[7] <= 100 { info[7] } else { 0 };
-        let case = if info[10] > 0 && info[10] <= 100 { info[10] } else { 0 };
         let connected = info[5] != 0 || left > 0 || right > 0;
 
         if connected && self.last_ping.elapsed() > std::time::Duration::from_secs(5) {
@@ -362,7 +360,6 @@ impl HidService {
             connected,
             battery_left: left,
             battery_right: right,
-            battery_case: case,
             mac: self.mac.clone(),
             raw_info: raw,
             error: None,
@@ -375,7 +372,6 @@ impl HidService {
             connected: false,
             battery_left: 0,
             battery_right: 0,
-            battery_case: 0,
             mac: self.mac.clone(),
             raw_info: String::new(),
             error: Some(error.to_string()),

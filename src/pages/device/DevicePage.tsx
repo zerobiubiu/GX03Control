@@ -71,7 +71,6 @@ export function DevicePage() {
   const batteries: Array<[string, number]> = [
     ["左耳", status?.batteryLeft ?? 0],
     ["右耳", status?.batteryRight ?? 0],
-    ["充电盒", status?.batteryCase ?? 0],
   ];
 
   return (
@@ -116,8 +115,8 @@ export function DevicePage() {
         </Stack>
       </Card>
 
-      <SectionCard title="耳机电量" description="电量来自设备状态帧，每 1 秒刷新；未读取表示尚未收到数据。">
-        <SimpleGrid cols={3} spacing="md">
+      <SectionCard title="耳机电量" description="电量来自设备状态帧，每 1 秒刷新；未读取表示尚未收到数据。设备与官方软件均不提供充电盒电量，因此只显示左右耳。">
+        <SimpleGrid cols={2} spacing="md">
           {batteries.map(([label, value]) => (
             <BatteryTile key={label} label={label} value={value} />
           ))}

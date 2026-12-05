@@ -123,7 +123,23 @@ fn show_main_window<R: Runtime>(app: &tauri::AppHandle<R>) {
     }
 }
 
-/// 托盘图标 + 菜单：左键恢复窗口，右键显示“显示主界面 / 切换到耳机 / 退出”。
+/// 托盘左键切换：可见且未最小化时收起，否则恢复并置前。
+fn toggle_main_window<R: Runtime>(app: &tauri::AppHandle<R>) {
+    let Some(window) = app.get_webview_window("main") else {
+        return;
+    };
+    let visible = window.is_visible().unwrap_or(false);
+    let minimized = window.is_minimized().unwrap_or(false);
+    if visible && !minimized {
+        let _ = window.hide();
+    } else {
+        let _ = window.show();
+        let _ = window.unminimize();
+        let _ = window.set_focus();
+    }
+}
+
+/// 托盘图标 + 菜单：左键展开/收起窗口，右键显示“显示主界面 / 切换到耳机 / 退出”。
 fn create_tray<R: Runtime>(app: &tauri::App<R>) -> tauri::Result<()> {
     let show = MenuItem::with_id(app, "show", "显示主界面", true, None::<&str>)?;
     let switch = MenuItem::with_id(app, "switch-audio", "切换到耳机", true, None::<&str>)?;
@@ -157,7 +173,7 @@ fn create_tray<R: Runtime>(app: &tauri::App<R>) -> tauri::Result<()> {
                 ..
             } = event
             {
-                show_main_window(tray.app_handle());
+                toggle_main_window(tray.app_handle());
             }
         });
 

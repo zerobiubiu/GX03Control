@@ -23,6 +23,8 @@
 | [changes/0014-sound-control-options.md](changes/0014-sound-control-options.md) | 变更记录 | 已执行 | 官方音效控制 9 选项对齐：环境声 `0x13`、入耳 0/1/2/3/4、单选组与抓包验证 |
 | [changes/0015-default-audio-switch.md](changes/0015-default-audio-switch.md) | 变更记录 | 已执行 | 默认播放设备切换/恢复、托盘菜单、Ctrl+Alt+H、连接/断开 Toast 与残余风险 |
 | [changes/0016-github-release.md](changes/0016-github-release.md) | 变更记录 | 已执行 | GitHub 开源、MIT、第三方声明、tag 触发的 Windows Release workflow 与远程仓库/Release/资产验证 |
+| [changes/0017-notification-fullscreen-gate.md](changes/0017-notification-fullscreen-gate.md) | 变更记录 | 已执行 | 通知准入：全屏/独占全屏/演示/锁屏/OOBE 安静期时静默跳过 Toast |
+| [changes/0018-tray-toggle-escape-case-battery.md](changes/0018-tray-toggle-escape-case-battery.md) | 变更记录 | 已执行 | 托盘单击切换、Esc 收起、移除充电盒电量误报 |
 
 ## 规范
 

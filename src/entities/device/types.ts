@@ -10,7 +10,6 @@ export interface Status {
   connected: boolean;
   batteryLeft: number;
   batteryRight: number;
-  batteryCase: number;
   mac: string;
   rawInfo: string;
   error: string | null;

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { getCurrentWindow } from "@tauri-apps/api/window";
 import { Box, Group, NavLink, Stack, Text } from "@mantine/core";
 import { connectionInfo, type ConnectionKey } from "@/entities/device";
 import { AboutPage } from "@/pages/about";
@@ -51,6 +52,17 @@ export function App() {
   useEffect(() => {
     document.title = `${meta.title} · GX03 控制中心`;
   }, [meta.title]);
+
+  // Esc 收起主窗口到托盘；弹窗或下拉打开时交给组件自己处理 Esc。
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+      if (document.querySelector('[aria-modal="true"], [role="menu"], [role="listbox"]')) return;
+      void getCurrentWindow().close();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
 
   return (
     <Box h="100vh" display="flex" style={{ flexDirection: "column" }}>
